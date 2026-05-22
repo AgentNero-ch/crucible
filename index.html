@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CRUCIBLE — put the answer on trial · powered by Xiaomi MiMo</title>
+<meta name="description" content="CRUCIBLE is a multi-agent adversarial reasoning engine. It puts a claim on trial — Advocate against Adversary, then an Arbiter's pressure-tested verdict. Built on Xiaomi MiMo." />
+<meta property="og:title" content="CRUCIBLE — put the answer on trial" />
+<meta property="og:description" content="A multi-agent adversarial reasoning engine, powered by Xiaomi MiMo V2.5." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- paper grain + ruling overlays -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ───────────────────────── NAV ───────────────────────── -->
+<header class="nav">
+  <a href="#top" class="wordmark">
+    <span class="wordmark-mark" aria-hidden="true"></span>
+    CRUCIBLE
+  </a>
+  <nav class="nav-links">
+    <a href="#premise">Premise</a>
+    <a href="#chamber">Chamber</a>
+    <a href="#panel">Panel</a>
+    <a href="#procedure">Procedure</a>
+    <a href="#proposal" class="nav-cta">The Proposal</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ─────────────────────── 01 · HERO ─────────────────────── -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-lead">
+      <p class="kicker">A multi-agent reasoning engine</p>
+      <h1 class="hero-title">
+        Put the answer<br /><em>on trial.</em>
+      </h1>
+      <p class="hero-sub">
+        A chatbot hands you one voice — confident whether it should be or not,
+        never cross-examined. CRUCIBLE does the opposite. It convenes a panel
+        of reasoning agents, makes them argue your claim from both sides, and
+        returns a verdict that has already survived its strongest objection.
+      </p>
+      <div class="hero-actions">
+        <a href="#chamber" class="btn btn-solid">Convene a case</a>
+        <a href="#procedure" class="btn btn-ghost">See how it reasons</a>
+      </div>
+    </div>
+
+    <!-- specimen: a finished case docket -->
+    <aside class="docket" aria-label="Sample case docket">
+      <div class="docket-head">
+        <span>CASE FILE</span>
+        <span class="docket-no">№ 0049</span>
+      </div>
+      <p class="docket-claim">&ldquo;We should ship the feature now and patch it later.&rdquo;</p>
+      <div class="docket-row">
+        <span class="tag tag-adv">ADVOCATE</span>
+        <span class="docket-line">momentum compounds; a shipped flaw teaches more than a delayed guess</span>
+      </div>
+      <div class="docket-row">
+        <span class="tag tag-opp">ADVERSARY</span>
+        <span class="docket-line">&ldquo;later&rdquo; is a debt with no due date; trust does not patch</span>
+      </div>
+      <div class="docket-verdict">
+        <div class="docket-verdict-top">
+          <span class="stamp">ADJUDICATED</span>
+          <span class="docket-conf">confidence&nbsp;<b>61</b></span>
+        </div>
+        <div class="conf-track" aria-hidden="true"><i style="width:61%"></i></div>
+        <p class="docket-note">Leans <b>ship</b> — but only where the patch is scheduled, not promised.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="hero-foot">
+    <span>EST. 2026</span>
+    <span class="hero-foot-mid">Reasoning under cross-examination</span>
+    <span>POWERED BY XIAOMI MiMo</span>
+  </div>
+</section>
+
+<!-- ───────────────────── 02 · PREMISE ────────────────────── -->
+<section class="premise" id="premise">
+  <p class="section-index">02 — The premise</p>
+  <div class="premise-body">
+    <h2 class="premise-statement">
+      A single answer is a witness
+      <span class="ul-blue">with no cross-examination.</span>
+    </h2>
+    <div class="premise-cols">
+      <p>
+        Ask a language model a hard question and it testifies once. It speaks
+        in one even tone — the same calm confidence for a near-certainty and a
+        coin-flip. Nothing on screen tells you which is which.
+      </p>
+      <p>
+        The fragile part of any answer is the part that was never attacked.
+        The objection a sharp opponent would raise, the assumption quietly
+        holding the whole thing up — a smooth reply buries exactly those.
+      </p>
+      <p>
+        CRUCIBLE refuses the single witness. It treats your claim as a case to
+        be tried: argued <em>for</em>, argued <em>against</em>, rebutted, and
+        only then judged. What you receive is not the first answer — it is the
+        one still standing after the fight.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── 03 · CHAMBER ────────────────────── -->
+<section class="chamber" id="chamber">
+  <div class="chamber-head">
+    <p class="section-index">03 — The chamber</p>
+    <h2 class="chamber-title">Try a claim.</h2>
+    <p class="chamber-hint">
+      State something arguable — a belief, a decision you are weighing, a
+      claim you half-trust. The panel will take it from there.
+    </p>
+  </div>
+
+  <!-- the interactive instrument -->
+  <div class="console" id="console">
+    <div class="console-bar">
+      <div class="console-id">
+        <span class="rec-dot" aria-hidden="true"></span>
+        CASE FILE <span id="case-number">№ ————</span>
+      </div>
+      <div class="console-tools">
+        <button class="status-chip" id="engine-status" type="button">
+          <span class="status-led" aria-hidden="true"></span>
+          <span id="engine-status-text">demo mode</span>
+        </button>
+        <div class="settings" id="settings" hidden>
+          <label for="model-select">MiMo model</label>
+          <select id="model-select">
+            <option value="mimo-v2.5-pro">mimo-v2.5-pro · reasoning</option>
+            <option value="mimo-v2.5">mimo-v2.5 · full-modal</option>
+            <option value="mimo-v2-flash">mimo-v2-flash · fast</option>
+          </select>
+          <p class="settings-note" id="settings-note">
+            Demo mode runs curated cases. Add a MiMo key on the server to
+            convene live panels.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- transcript surface -->
+    <div class="surface" id="surface">
+      <div class="surface-empty" id="surface-empty">
+        <div class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <path d="M32 6v52M14 20l18-8 18 8M14 20l-7 18a11 11 0 0 0 14 0zM50 20l7 18a11 11 0 0 1-14 0z"
+                  fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>The chamber is empty. Enter a claim below to convene the panel.</p>
+      </div>
+
+      <!-- transcript turns are injected here -->
+      <div class="transcript" id="transcript" hidden></div>
+
+      <!-- stage indicator -->
+      <div class="stage" id="stage" hidden>
+        <span class="stage-pulse" aria-hidden="true"></span>
+        <span id="stage-text">Convening the panel…</span>
+      </div>
+
+      <!-- verdict -->
+      <div class="verdict" id="verdict" hidden>
+        <div class="verdict-stamp">VERDICT</div>
+        <div class="verdict-grid">
+          <div class="verdict-leaning">
+            <span class="vl-label">The panel leans</span>
+            <span class="vl-value" id="verdict-leaning">—</span>
+          </div>
+          <div class="verdict-conf">
+            <div class="vc-top">
+              <span class="vl-label">Confidence</span>
+              <span class="vc-num" id="verdict-confidence-num">0</span>
+            </div>
+            <div class="vc-track"><i id="verdict-confidence-bar"></i></div>
+            <div class="vc-scale" aria-hidden="true">
+              <span>contested</span><span>settled</span>
+            </div>
+          </div>
+        </div>
+        <p class="verdict-summary" id="verdict-summary"></p>
+        <div class="verdict-cruxes">
+          <p class="vc-heading">What would overturn this</p>
+          <ul id="verdict-cruxes"></ul>
+        </div>
+        <button class="btn btn-ghost btn-small" id="retry-btn" type="button">
+          Convene another case
+        </button>
+      </div>
+    </div>
+
+    <!-- input dock -->
+    <div class="dock" id="dock">
+      <div class="presets" id="presets">
+        <span class="presets-label">Or open a prepared file:</span>
+        <!-- preset chips injected by app.js -->
+      </div>
+      <div class="dock-input">
+        <textarea id="case-input" rows="1"
+          placeholder="State a claim, or a decision you are weighing…"
+          maxlength="240"></textarea>
+        <button class="btn btn-solid" id="convene-btn" type="button">
+          Convene
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="chamber-disclaimer">
+    CRUCIBLE argues both sides on purpose. A verdict is a reasoned position,
+    not a fact — the cruxes tell you exactly where it could break.
+  </p>
+</section>
+
+<!-- ────────────────────── 04 · PANEL ─────────────────────── -->
+<section class="panel" id="panel">
+  <div class="panel-head">
+    <p class="section-index">04 — The panel</p>
+    <h2 class="panel-title">Three roles. One disagreement, run properly.</h2>
+    <p class="panel-intro">
+      CRUCIBLE is not one model answering thrice. It is three reasoning
+      agents, each with a fixed brief, each handed the work of the one before.
+    </p>
+  </div>
+  <div class="roles">
+
+    <article class="role role-adv">
+      <div class="role-top">
+        <span class="role-no">i</span>
+        <span class="role-name">THE ADVOCATE</span>
+      </div>
+      <h3>Builds the strongest case <em>for</em>.</h3>
+      <p>
+        The Advocate is briefed to win. It marshals the mechanism, the
+        evidence and the precedent that make the claim hold — the best version
+        of the argument, not a hedged one.
+      </p>
+    </article>
+
+    <article class="role role-opp">
+      <div class="role-top">
+        <span class="role-no">ii</span>
+        <span class="role-name">THE ADVERSARY</span>
+      </div>
+      <h3>Builds the strongest case <em>against</em>.</h3>
+      <p>
+        The Adversary receives the Advocate's case and is briefed to break it
+        — naming the buried assumption, the failure mode, the objection a
+        sharp opponent would actually press.
+      </p>
+    </article>
+
+    <article class="role role-arb">
+      <div class="role-top">
+        <span class="role-no">iii</span>
+        <span class="role-name">THE ARBITER</span>
+      </div>
+      <h3>Weighs the fight and rules.</h3>
+      <p>
+        The Arbiter reads the full transcript — both cases and the rebuttal —
+        and delivers a verdict: which side carried, how confident the call is,
+        and the cruxes that would overturn it.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ──────────────────── 05 · PROCEDURE ───────────────────── -->
+<section class="procedure" id="procedure">
+  <div class="procedure-head">
+    <p class="section-index">05 — The procedure</p>
+    <h2 class="procedure-title">
+      Why <span class="ul-blue">MiMo</span> — and how the panel runs.
+    </h2>
+    <p class="procedure-intro">
+      An adversarial panel is only as good as the reasoning behind each chair.
+      Every agent in CRUCIBLE runs on <b>MiMo&nbsp;V2.5&nbsp;Pro</b>, a
+      reasoning-first model with a million-token context — long enough to hold
+      the entire transcript while it rebuts and rules.
+    </p>
+  </div>
+
+  <!-- four-stage handoff -->
+  <ol class="flow">
+    <li class="flow-step">
+      <span class="flow-no">01</span>
+      <h3>Opening</h3>
+      <p>The Advocate receives the bare claim and reasons out the strongest case for it.</p>
+    </li>
+    <li class="flow-arrow" aria-hidden="true">→</li>
+    <li class="flow-step">
+      <span class="flow-no">02</span>
+      <h3>Opposition</h3>
+      <p>The Adversary receives that case and reasons out the strongest case against.</p>
+    </li>
+    <li class="flow-arrow" aria-hidden="true">→</li>
+    <li class="flow-step">
+      <span class="flow-no">03</span>
+      <h3>Rebuttal</h3>
+      <p>The Advocate is handed the attack and answers it directly — no restart.</p>
+    </li>
+    <li class="flow-arrow" aria-hidden="true">→</li>
+    <li class="flow-step flow-step-arb">
+      <span class="flow-no">04</span>
+      <h3>Verdict</h3>
+      <p>The Arbiter reads all three turns and rules — leaning, confidence, cruxes.</p>
+    </li>
+  </ol>
+
+  <!-- real request shape -->
+  <div class="code-card">
+    <div class="code-head">
+      <span>stage_02 · adversary</span>
+      <span>POST api.xiaomimimo.com/v1/chat/completions</span>
+    </div>
+<pre class="code-body"><span class="c-d">{</span>
+  <span class="c-k">"model"</span>: <span class="c-s">"mimo-v2.5-pro"</span>,
+  <span class="c-k">"response_format"</span>: <span class="c-d">{</span> <span class="c-k">"type"</span>: <span class="c-s">"json_object"</span> <span class="c-d">}</span>,
+  <span class="c-k">"messages"</span>: <span class="c-d">[</span>
+    <span class="c-d">{</span> <span class="c-k">"role"</span>: <span class="c-s">"system"</span>,
+      <span class="c-k">"content"</span>: <span class="c-s">"You are THE ADVERSARY. Break the case."</span> <span class="c-d">}</span>,
+    <span class="c-d">{</span> <span class="c-k">"role"</span>: <span class="c-s">"user"</span>,
+      <span class="c-k">"content"</span>: <span class="c-s">"CLAIM + the Advocate's full opening…"</span> <span class="c-d">}</span>
+  <span class="c-d">]</span>
+<span class="c-d">}</span>
+<span class="c-cm">// each chair = one independent MiMo reasoning call</span>
+<span class="c-cm">// the verdict call receives all three turns as context</span></pre>
+  </div>
+
+  <p class="procedure-note">
+    The MiMo API is OpenAI-compatible, so CRUCIBLE speaks the standard
+    <code>/v1/chat/completions</code> contract. Your key is read only inside a
+    serverless function — the browser orchestrates the panel but never sees it.
+  </p>
+</section>
+
+<!-- ──────────────────── 06 · PROPOSAL ────────────────────── -->
+<section class="proposal" id="proposal">
+  <p class="section-index">06 — The proposal</p>
+  <h2 class="proposal-title">
+    A reasoning engine, submitted to the<br />
+    <em>Trillion-Token Creator Program.</em>
+  </h2>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-fig">4&times;</span>
+      <span class="stat-cap">independent agent calls per case — opening, opposition, rebuttal, verdict</span>
+    </div>
+    <div class="stat">
+      <span class="stat-fig">1M</span>
+      <span class="stat-cap">token context per chair, holding the full transcript</span>
+    </div>
+    <div class="stat">
+      <span class="stat-fig">0</span>
+      <span class="stat-cap">unexamined answers — every claim leaves cross-examined</span>
+    </div>
+  </div>
+
+  <div class="ask">
+    <p class="ask-label">The arithmetic of the ask</p>
+    <p class="ask-body">
+      CRUCIBLE is reasoning-intensive by design. One case is four long-chain
+      reasoning passes; a rebuttal-heavy case is more. That cost is the point
+      — it is what buys an answer that has been argued against. A
+      <b>trillion-token grant</b> turns CRUCIBLE from a demo into something
+      that can stay open and free to everyone, every case fully tried.
+    </p>
+    <p class="ask-body">
+      It is built the way the program asks for: a real working product,
+      driven end to end by a multi-agent workflow on MiMo — not a description
+      of one.
+    </p>
+  </div>
+
+  <a href="#chamber" class="btn btn-solid btn-big">Convene the first case</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-mark">CRUCIBLE</div>
+  <p>
+    A multi-agent adversarial reasoning engine · powered by Xiaomi MiMo V2.5 ·
+    built for the MiMo Trillion-Token Creator Program.
+  </p>
+  <p class="foot-fine">
+    Verdicts are reasoned positions, not facts. Always read the cruxes.
+  </p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

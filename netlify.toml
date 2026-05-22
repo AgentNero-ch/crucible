@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────
+#  CRUCIBLE · Netlify configuration
+#  Static front-end + one serverless function. No build step.
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  publish   = "."
+  functions = "netlify/functions"
+
+# Node 18+ gives the function a global `fetch`, so there are
+# zero npm dependencies to install.
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
